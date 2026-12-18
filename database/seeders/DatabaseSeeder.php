@@ -7,6 +7,7 @@ use App\Models\Report;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -18,7 +19,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Micheline Keiza',
                 'email' => 'keizaandrea@gmail.com', // 🌟 Tadi kurang koma di sini
-                'password' => Hash::make('user123'),
+                'password' => Hash::make(env('SEED_USER_PASSWORD', Str::random(32))),
                 'role' => 'user',
             ]
         );
@@ -29,7 +30,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name'     => 'Admin Laksana',
                 'email'    => 'admin@laksana.id',
-                'password' => Hash::make('admin123'),
+                'password' => Hash::make(env('SEED_ADMIN_PASSWORD', Str::random(32))),
                 'role'     => 'admin',
             ]
         );
